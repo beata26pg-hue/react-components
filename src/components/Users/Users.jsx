@@ -29,37 +29,42 @@ export default function Users() {
     }
 
     return <>
-        <h2>Brukerliste</h2>
-        {
-            users.map((user, i) => {
-                return (
-                    <div className="user" key={i}>
-                        <UserRound />
-                        <h3>{user.username}</h3>
-                        <p><Mail />{user.email}</p>
-                    </div>
-                );
-            })}
-        <form className="user-form" onSubmit={addUser}>
-            <input
-                type="text"
-                placeholder="Username"
-                name="username"
-                required
-                onChange={handleUpdate}
-                value={newUser.username || ""}
-            />
+        <div className="user-list">
+            <h3>Brukerliste</h3>
+            {
+                users.map((user, i) => {
+                    return (
+                        <div className="user" key={i}>
+                            <UserRound />
+                            <h3>{user.username}</h3>
+                            <p><Mail />{user.email}</p>
+                        </div>
+                    );
+                })}
+        </div>
+        <div className="user-form-container">
+            <h3>Legg til ny bruker</h3>
+            <form className="user-form" onSubmit={addUser}>
+                <input
+                    type="text"
+                    placeholder="Username"
+                    name="username"
+                    required
+                    onChange={handleUpdate}
+                    value={newUser.username || ""}
+                />
 
-            <input
-                type="text"
-                placeholder="E-post"
-                name="email"
-                required
-                onChange={handleUpdate}
-                value={newUser.email || ""}
-            />
-            <button type="submit" className="btn-new-user"><PlusCircle /> til ny bruker</button>
-        </form>
+                <input
+                    type="text"
+                    placeholder="E-post"
+                    name="email"
+                    required
+                    onChange={handleUpdate}
+                    value={newUser.email || ""}
+                />
+                <button type="submit" className="btn-new-user"><PlusCircle /> til ny bruker</button>
+            </form>
+        </div>
 
     </>
 }

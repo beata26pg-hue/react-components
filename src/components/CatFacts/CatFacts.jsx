@@ -1,4 +1,4 @@
-
+import './CatFacts.css'
 import { useState, useEffect } from "react";
 
 export default function CatFacts() {
@@ -41,7 +41,7 @@ export default function CatFacts() {
     }, []);
 
     return (
-        <div>
+        <>
             {loading && <p>Loading...</p>}
             {error && (
                 <p style={{ color: "red" }}>
@@ -57,6 +57,6 @@ export default function CatFacts() {
 
                 </div>
             )}
-        </div>
+        </>
     );
 }

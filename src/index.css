@@ -49,14 +49,17 @@ body {
 }
 
 #root {
-  width: 1126px;
+  width: 1440px;
   max-width: 100%;
-  margin: 0 auto;
-  border-inline: 1px solid var(--color-border);
+  margin: 20px auto 40px;
   min-height: 100svh;
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
+
+  @media (max-width: 1440px) {
+    padding: 0 20px;
+  }
 }
 
 h1,

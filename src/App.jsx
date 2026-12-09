@@ -7,9 +7,6 @@ import {
   Cookie,
   PawPrint,
   Users as UsersIcon,
-  UserRound,
-  Mail,
-  PlusCircle
 } from "lucide-react";
 
 
@@ -33,7 +30,7 @@ function App() {
           <p>Klikk på kjekksen, les kattedata og legg til brukere.</p>
         </div>
         <div className="grid-2">
-          <div className="cookie-clicker">
+          <div className="cookie-clicker box-shadow">
             <div className="section-heading">
               <Cookie size={32} color='#402403' fill='#F4A340' />
               <div>
@@ -44,7 +41,7 @@ function App() {
             <CookieClicker />
           </div>
 
-          <div className="cat-facts">
+          <div className="cat-facts box-shadow">
             <div className="section-heading">
               <PawPrint size={32} color='#482B5D' fill='#482B5D' />
               <div>
@@ -57,7 +54,7 @@ function App() {
 
         </div>
 
-        <div className="cat-facts">
+        <div className="users box-shadow">
           <div className="section-heading">
             <UsersIcon size={32} color='#482B5D' fill='#482B5D' />
             <div>

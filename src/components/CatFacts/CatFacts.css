@@ -1,0 +1,10 @@
+.facts {
+    background-color: var(--color-bg);
+    box-shadow: var(--shadow);
+    border-radius: 36px;
+    padding: 30px;
+    font-size: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
