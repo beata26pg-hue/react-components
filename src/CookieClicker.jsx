@@ -9,6 +9,6 @@ export default function CookieClicker() {
         >
             <img className="cookie-btn" src="cookie.png" alt="cookie" width={50} height={50}></img>
         </button>
-        <p>Antall klikk {count}</p>
+        <p>Antall poeng {count}</p>
     </>
 }
