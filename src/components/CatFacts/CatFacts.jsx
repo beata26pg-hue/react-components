@@ -50,9 +50,9 @@ export default function CatFacts() {
             )}
 
             {data && (
-                <div>
+                <div className="facts">
                     {data.data.map((fact, i) => (
-                        <h3 key={i}>{fact.fact}</h3>
+                        <p key={i}>{fact.fact}</p>
                     ))}
 
                 </div>

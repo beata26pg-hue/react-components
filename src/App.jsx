@@ -1,7 +1,7 @@
 import './App.css'
-import CookieClicker from './CookieClicker'
-import CatFacts from './CatFacts'
-import Users from './Users'
+import CookieClicker from './components/CookieClicker/CookieClicker'
+import CatFacts from './components/CatFacts/CatFacts'
+import Users from './components/Users/Users'
 import {
   Cat,
   Cookie,
