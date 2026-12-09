@@ -1,0 +1,65 @@
+import { useState } from "react";
+import {
+    UserRound,
+    Mail,
+    PlusCircle
+} from "lucide-react";
+
+
+export default function Users() {
+    const mockData = [
+        { username: 'Ola Normann', email: 'ola.normann@norge.no' },
+        { username: 'Torleif', email: 'torleif@kodehode.no' },
+        { username: 'Jan Egil', email: 'jan.egil@kodehode.no' },
+        { username: 'Sander', email: 'sander@kodehode.no' },
+    ]
+    // States for adding new users to the array
+    const [users, setUsers] = useState(mockData);
+    const [newUser, setNewUser] = useState({});
+
+    function addUser(e) {
+        e.preventDefault(); // Prevents page refresh
+        setUsers(prev => [...prev, newUser]);
+        setNewUser({});//clear form
+
+    }
+    function handleUpdate(e) {
+        const { name, value } = e.target;
+        setNewUser(prev => ({ ...prev, [name]: value }))
+    }
+
+    return <>
+        <h2>Brukerliste</h2>
+        {
+            users.map((user, i) => {
+                return (
+                    <div className="user" key={i}>
+                        <UserRound />
+                        <h3>{user.username}</h3>
+                        <p><Mail />{user.email}</p>
+                    </div>
+                );
+            })}
+        <form className="user-form" onSubmit={addUser}>
+            <input
+                type="text"
+                placeholder="Username"
+                name="username"
+                required
+                onChange={handleUpdate}
+                value={newUser.username || ""}
+            />
+
+            <input
+                type="text"
+                placeholder="E-post"
+                name="email"
+                required
+                onChange={handleUpdate}
+                value={newUser.email || ""}
+            />
+            <button type="submit" className="btn-new-user"><PlusCircle /> til ny bruker</button>
+        </form>
+
+    </>
+}
