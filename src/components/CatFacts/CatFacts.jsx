@@ -1,5 +1,9 @@
 import './CatFacts.css'
 import { useState, useEffect } from "react";
+import {
+    PawPrint,
+} from "lucide-react";
+
 
 export default function CatFacts() {
 
@@ -50,12 +54,12 @@ export default function CatFacts() {
             )}
 
             {data && (
-                <div className="facts">
+                <ul className="facts">
                     {data.data.map((fact, i) => (
-                        <p key={i}>{fact.fact}</p>
+                        <li key={i}><PawPrint width={20} height={20} />{fact.fact}</li>
                     ))}
 
-                </div>
+                </ul>
             )}
         </>
     );

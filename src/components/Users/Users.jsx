@@ -1,3 +1,4 @@
+import './Users.css'
 import { useState } from "react";
 import {
     UserRound,
@@ -25,25 +26,29 @@ export default function Users() {
     }
     function handleUpdate(e) {
         const { name, value } = e.target;
-        setNewUser(prev => ({ ...prev, [name]: value }))
+        setNewUser(prev => ({ [name]: value, ...prev }))
     }
 
     return <>
-        <div className="user-list">
-            <h3>Brukerliste</h3>
-            {
-                users.map((user, i) => {
-                    return (
-                        <div className="user" key={i}>
-                            <UserRound />
-                            <h3>{user.username}</h3>
-                            <p><Mail />{user.email}</p>
-                        </div>
-                    );
-                })}
+        <div>
+            <h3>Nyeste medlemmer</h3>
+            <div className="user-list">
+                {
+                    users.map((user, i) => {
+                        return (
+                            <div className="user flex" key={i}>
+                                <UserRound />
+                                <div>
+                                    <h4>{user.username}</h4>
+                                    <p>{user.email}</p>
+                                </div>
+                            </div>
+                        );
+                    })}
+            </div>
         </div>
         <div className="user-form-container">
-            <h3>Legg til ny bruker</h3>
+            <h3>Legg til ny</h3>
             <form className="user-form" onSubmit={addUser}>
                 <input
                     type="text"

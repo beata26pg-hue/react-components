@@ -1,3 +1,5 @@
+import './CookieClicker.css'
+
 import { useState } from "react";
 export default function CookieClicker() {
     const [count, setCount] = useState(0);
@@ -7,8 +9,8 @@ export default function CookieClicker() {
             className="counter"
             onClick={() => setCount((prev) => prev + 1)}
         >
-            <img className="cookie-btn" src="cookie.png" alt="cookie" width={50} height={50}></img>
+            <img className="cookie-btn" src="images/cookie.png" alt="cookie" width={200} height={200}></img>
         </button>
-        <p>Antall poeng {count}</p>
+        <p className='counter'>Antall poeng {count}</p>
     </>
 }

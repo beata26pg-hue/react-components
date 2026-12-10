@@ -1,7 +1,93 @@
 header {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    gap: 26px;
+    grid-template-columns: auto 1fr;
+    border-bottom: 2px solid var(--color-secondary);
+
+    .logo {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+
+        h1 {
+
+            font-weight: bold;
+            color: var(--color-primary-dark);
+            border-right: 2px solid var(--color-secondary);
+            padding-right: 26px;
+
+            span {
+                color: var(--color-secondary);
+            }
+        }
+
+
+
+    }
+
+    .header-text {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        h2 {
+            font-size: 18px;
+            font-weight: 600;
+
+        }
+
+        p {
+            font-style: italic;
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--color-secondary)
+        }
+    }
 }
+
+.heading {
+    h1 {
+        font-size: 34px;
+        font-weight: 600;
+    }
+
+    .highlight {
+        position: relative;
+        display: inline-block;
+    }
+
+    .highlight::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -16px;
+        width: 45%;
+        height: 5px;
+        background: var(--color-purple-border);
+        border-radius: 50%;
+        transform: rotate(-3deg);
+    }
+
+    p {
+        font-weight: 600;
+    }
+
+    text-align: center;
+    margin-bottom: 26px;
+}
+
+.section-heading {
+    h2 {
+        font-weight: 600;
+        margin-bottom: 2px;
+    }
+
+    p {
+        font-weight: 500;
+        margin: 0
+    }
+}
+
 
 .grid-2 {
     display: grid;
@@ -9,14 +95,27 @@ header {
     gap: 40px;
     margin-bottom: 40px;
 
-    @media (max-width: 1024px) {
+    @media (max-width: 680px) {
         grid-template-columns: 1fr;
         gap: 20px;
         margin-bottom: 20px;
     }
+
+    .cookie-clicker {
+        background-color: var(--color-orange-light);
+        border: 1px solid var(--color-orange);
+    }
+
+    .cat-facts {
+        background-color: var(--color-purple-light);
+        border: 1px solid var(--color-purple-border);
+    }
 }
 
 .users {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    max-height: max-content;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 20px;

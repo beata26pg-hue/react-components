@@ -11,31 +11,32 @@ import {
 
 
 function App() {
-
-
   return (
     <>
 
       <header>
-        <div>
-          <div><Cat size={32} /> <h1>Cat<span>Hub</span></h1></div>
-          <div>React Components</div></div>
-        <div><p>En liten samling av React-komponenter </p></div>
+        <div className='logo'><Cat size={40} /> <h1>Cat<span>Hub</span></h1></div>
+        <div className='header-text'>
+          <h2>React Components</h2>
+          <p>En liten samling av React-komponenter </p>
+        </div>
       </header>
 
       <section>
         <div className="heading">
-          <h1>React components</h1>
-          <p>Utforsk tre enkle React-komponenter. </p>
-          <p>Klikk på kjekksen, les kattedata og legg til brukere.</p>
+          <h1>
+            React <span className="highlight">components</span>
+          </h1>
+          <p>Utforsk tre enkle React-komponenter.
+            Klikk på kjekksen, les kattedata og legg til brukere.</p>
         </div>
         <div className="grid-2">
           <div className="cookie-clicker box-shadow">
             <div className="section-heading">
-              <Cookie size={32} color='#402403' fill='#F4A340' />
+              <Cookie size={40} color='#402403' fill='#F4A340' />
               <div>
                 <h2>CookieClicker</h2>
-                <p> Lag en knapp (kjeks) som gir poeng for hvert klikk.</p>
+                <p> Klikk på kjekksen for å samle poeng!</p>
               </div>
             </div>
             <CookieClicker />
@@ -43,10 +44,10 @@ function App() {
 
           <div className="cat-facts box-shadow">
             <div className="section-heading">
-              <PawPrint size={32} color='#482B5D' fill='#482B5D' />
+              <PawPrint size={40} color='#482B5D' fill='#482B5D' />
               <div>
                 <h2>CatFacts</h2>
-                <p> Henter og viser kattedata fra API</p>
+                <p>Siste nytt fra katteverden</p>
               </div>
             </div>
             <CatFacts />
@@ -56,10 +57,10 @@ function App() {
 
         <div className="users box-shadow">
           <div className="section-heading">
-            <UsersIcon size={32} color='#482B5D' fill='#482B5D' />
+            <UsersIcon size={50} color='#482B5D' fill='#482B5D' />
             <div>
-              <h2>Users</h2>
-              <p> Vis en liste med brukere og gi mulighet til å legge til nye brukere.</p>
+              <h2>Katteeiere</h2>
+              <p>Registrer deg som katteeier for å motta nyeste CatFats på e-post.</p>
             </div>
           </div>
           <Users />
