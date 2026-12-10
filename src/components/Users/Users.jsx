@@ -20,19 +20,19 @@ export default function Users() {
 
     function addUser(e) {
         e.preventDefault(); // Prevents page refresh
-        setUsers(prev => [...prev, newUser]);
+        setUsers(prev => [newUser, ...prev]);
         setNewUser({});//clear form
 
     }
     function handleUpdate(e) {
         const { name, value } = e.target;
-        setNewUser(prev => ({ [name]: value, ...prev }))
+        setNewUser(prev => ({ ...prev, [name]: value }))
     }
 
     return <>
-        <div>
+        <div className="user-list">
             <h3>Nyeste medlemmer</h3>
-            <div className="user-list">
+            <div>
                 {
                     users.map((user, i) => {
                         return (
@@ -50,24 +50,29 @@ export default function Users() {
         <div className="user-form-container">
             <h3>Legg til ny</h3>
             <form className="user-form" onSubmit={addUser}>
-                <input
-                    type="text"
-                    placeholder="Username"
-                    name="username"
-                    required
-                    onChange={handleUpdate}
-                    value={newUser.username || ""}
-                />
-
-                <input
-                    type="text"
-                    placeholder="E-post"
-                    name="email"
-                    required
-                    onChange={handleUpdate}
-                    value={newUser.email || ""}
-                />
-                <button type="submit" className="btn-new-user"><PlusCircle /> til ny bruker</button>
+                <div className='form-group'>
+                    <label htmlFor="username">Brkernavn</label>
+                    <input
+                        type="text"
+                        placeholder="Brukernavn"
+                        name="username"
+                        required
+                        onChange={handleUpdate}
+                        value={newUser.username || ""}
+                    />
+                </div>
+                <div className='form-group'>
+                    <label htmlFor="email">E-post</label>
+                    <input
+                        type="text"
+                        placeholder="E-post"
+                        name="email"
+                        required
+                        onChange={handleUpdate}
+                        value={newUser.email || ""}
+                    />
+                </div>
+                <button type="submit" className="btn-new-user"><PlusCircle />Legg til ny bruker</button>
             </form>
         </div>
 

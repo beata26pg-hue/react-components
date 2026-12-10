@@ -1,4 +1,10 @@
 .users {
+    .user-list {
+        border-left: 2px solid var(--color-purple-border);
+        border-right: 2px solid var(--color-purple-border);
+        padding: 0 25px;
+    }
+
     .user {
         margin-bottom: 10px;
         background-color: #F3EFF7;
@@ -22,5 +28,64 @@
             border-radius: 50%;
         }
     }
+
+    .user-form {
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-bottom: 16px;
+
+            label {
+                font-size: 13px;
+                font-weight: 600;
+                line-height: 20px;
+            }
+
+            input {
+                padding: 11px 14px;
+                border: 1px solid var(--color-border);
+                border-radius: 10px;
+                background: var(--color-surface);
+                font-size: 14px;
+                font-family: inherit;
+                outline: none;
+                transition: all 0.2s ease;
+            }
+
+            p input::placeholder {
+                color: var(--color-text-muted);
+            }
+
+
+            input:focus {
+                border-color: var(--color-secondary);
+                box-shadow: var(--shadow);
+            }
+        }
+
+    }
+
+    .btn-new-user {
+        background-color: var(--color-primary);
+        color: var(--color-bg);
+        display: flex;
+        width: 100%;
+        padding: 11px 14px;
+        border: 1px solid var(--color-border);
+        border-radius: 36px;
+        cursor: pointer;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        transition: all 0.2s ease;
+    }
+
+    .btn-new-user:hover {
+        background-color: var(--color-primary-dark);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 10px rgba(81, 69, 104, 0.18);
+    }
+
 
 }
